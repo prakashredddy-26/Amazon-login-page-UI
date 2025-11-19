@@ -1,0 +1,130 @@
+package com.example.myapplication
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.ClickableText
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            AmazonLoginScreen()
+        }
+    }
+}
+
+@Composable
+fun AmazonLoginScreen() {
+
+    // YOUR NAME + REG NO INSIDE TEXTFIELDS
+    var email by remember { mutableStateOf("Prakash Reddy – 12320375") }
+    var password by remember { mutableStateOf("Prakash – 12320375") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Spacer(modifier = Modifier.height(40.dp))
+
+        // AMAZON LOGO — put amazon_logo.png inside res/drawable
+        Image(
+            painter = painterResource(id = R.drawable.amazon_logo),
+            contentDescription = "Amazon Logo",
+            modifier = Modifier
+                .width(150.dp)
+                .height(60.dp)
+        )
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        // EMAIL FIELD
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email or mobile number") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // PASSWORD FIELD
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        ClickableText(
+            text = AnnotatedString("Forgot Password?"),
+            onClick = {},
+            modifier = Modifier.align(Alignment.Start)
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // SIGN IN BUTTON
+        Button(
+            onClick = {},
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+        ) {
+            Text("Sign in", fontSize = 18.sp)
+        }
+
+        Spacer(modifier = Modifier.height(15.dp))
+
+        Text("or")
+
+        Spacer(modifier = Modifier.height(15.dp))
+
+        // CREATE ACCOUNT BUTTON
+        OutlinedButton(
+            onClick = {},
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+        ) {
+            Text("Create your Amazon account", fontSize = 16.sp)
+        }
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Text(
+            text = "Conditions of Use • Privacy Notice",
+            fontSize = 14.sp,
+            color = Color.Gray,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun AmazonLoginPreview() {
+    AmazonLoginScreen()
+}
